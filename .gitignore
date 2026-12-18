@@ -5,6 +5,7 @@ templates/infra/terraform.tfvars
 templates/infra/terraform.tfstate
 templates/infra/terraform.tfstate.*
 templates/infra/tfplan*
+templates/infra/*_override.tf
 templates/infra/.terraform/
 *.pem
 *.key

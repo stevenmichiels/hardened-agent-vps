@@ -12,3 +12,8 @@ ssh_source_ips = ["<bootstrap-cidr>"]
 
 allow_http  = false
 allow_https = false
+
+# For a server that holds data; see also protect_override.tf.example.
+backups           = false
+keep_disk         = false
+delete_protection = false

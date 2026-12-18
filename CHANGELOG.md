@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Terraform: add `backups`, `keep_disk`, and `delete_protection` for a server
+  that holds data. All default to `false`: a plan turns off backups that were
+  enabled by hand.
+- Add `protect_override.tf.example`: a copy named `protect_override.tf`, which
+  Git ignores, sets `prevent_destroy` on the server. `delete_protection` does
+  not stop Terraform, because the provider lifts that lock itself.
+
 ## v4.0.1 - 2026-11-07
 
 v4.0.1 is documentation only: lessons from a bootstrap lockout, and a hard

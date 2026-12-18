@@ -34,3 +34,21 @@ variable "allow_https" {
   default     = false
   description = "Expose TCP/443 at the Hetzner firewall."
 }
+
+variable "backups" {
+  type        = bool
+  default     = false
+  description = "Enable Hetzner's daily server backups, billed on top of the server price."
+}
+
+variable "keep_disk" {
+  type        = bool
+  default     = false
+  description = "Keep the disk size when server_type changes, so that the server can go back to a smaller type."
+}
+
+variable "delete_protection" {
+  type        = bool
+  default     = false
+  description = "Block deleting and rebuilding the server in the Hetzner Console and API. Terraform lifts this lock itself; see protect_override.tf.example."
+}

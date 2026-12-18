@@ -50,6 +50,13 @@ resource "hcloud_server" "vps" {
 
   firewall_ids = [hcloud_firewall.fw.id]
   ssh_keys     = var.ssh_key_names
+
+  backups   = var.backups
+  keep_disk = var.keep_disk
+
+  # Hetzner requires both values to be equal.
+  delete_protection  = var.delete_protection
+  rebuild_protection = var.delete_protection
 }
 
 output "public_ipv4" {

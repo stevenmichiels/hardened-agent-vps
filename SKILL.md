@@ -325,6 +325,9 @@ Provision and harden a Hetzner Cloud VPS in a repeatable, safe-by-default workfl
 - `ssh_key_names` (list)
 - `ssh_source_ips` (list; first bootstrap should be your public IP `/32`)
 - `allow_http`, `allow_https` (default false)
+- `backups` (default `false`; Hetzner's daily server backups, billed on top of the server price)
+- `keep_disk` (default `false`; set to `true` before changing `server_type` to keep the disk size, so that the server can go back to a smaller type)
+- `delete_protection` (default `false`; sets delete and rebuild protection, against the Hetzner Console and API only)
 - Existing-server caution: changing `server_name` or `ssh_key_names` may force replacement.
 
 ## Terraform change discipline
@@ -332,6 +335,7 @@ Provision and harden a Hetzner Cloud VPS in a repeatable, safe-by-default workfl
 - Always run `terraform -chdir=templates/infra plan` before `apply`.
 - If the plan shows `hcloud_server.vps` destroy/create or replacement, stop and ask before applying.
 - Treat `server_name` and `ssh_key_names` as immutable unless a rebuild is explicitly intended.
+- For a server that holds data, set `backups`, `keep_disk`, and `delete_protection` to `true`, and copy `templates/infra/protect_override.tf.example` to `protect_override.tf`. The provider lifts `delete_protection` itself when Terraform destroys the server; only `prevent_destroy` in that override stops such a plan.
 - `firewall_name`, `ssh_source_ips`, `allow_http`, and `allow_https` should normally update the firewall in place; still inspect the plan before applying.
 - Do not use `-refresh=false` for real infrastructure changes. It is only a local syntax/sanity shortcut when credentials are unavailable.
 
