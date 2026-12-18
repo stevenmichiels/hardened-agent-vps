@@ -1,0 +1,9 @@
+# For a server that holds data: copy to protect_override.tf, which Git ignores.
+# Terraform merges it into main.tf and then refuses any plan that destroys or replaces
+# the server. delete_protection does not stop Terraform, because the provider lifts that
+# lock itself. Remove the copy for an intended rebuild.
+resource "hcloud_server" "vps" {
+  lifecycle {
+    prevent_destroy = true
+  }
+}
